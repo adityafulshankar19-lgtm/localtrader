@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniConnect Hub | Student Support Network</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>UniConnect Hub</h1>
+                        <p>Student Support Network</p>
+                    </div>
+                </div>
+                
+                <div class="mobile-toggle" id="mobileToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+                
+                <ul class="nav-links">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                    <li><a href="#tasks">Tasks</a></li>
+                    <li><a href="#post">Post Task</a></li>
+                </ul>
+                
+                <div class="wallet" id="walletBtn">
+                    <i class="fas fa-wallet"></i>
+                    <span class="wallet-amount">₹1,250</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <h1>Earn While You Learn. Help While You Earn.</h1>
+            <p>A university micro-economy where students help each other with academic tasks, daily needs, and campus services.</p>
+            
+            <div class="cta-buttons">
+                <a href="#tasks" class="btn btn-primary">
+                    <i class="fas fa-tasks"></i> Browse Tasks & Earn
+                </a>
+                <a href="#post" class="btn btn-secondary">
+                    <i class="fas fa-plus-circle"></i> Post a Task
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="section" id="categories">
+        <div class="container">
+            <div class="section-title">
+                <h2>University Categories</h2>
+                <p>Choose from specific university-related help categories</p>
+            </div>
+            
+            <div class="categories">
+                <div class="category-card" data-category="academic">
+                    <div class="category-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>Academic Help</h3>
+                    <p>Homework, tutoring, project help</p>
+                    <div class="category-stats">45 active tasks</div>
+                </div>
+                
+                <div class="category-card" data-category="logistics">
+                    <div class="category-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h3>Campus Logistics</h3>
+                    <p>Parcel pickup, document submission</p>
+                    <div class="category-stats">28 active tasks</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tasks Marketplace -->
+    <section class="section" id="tasks">
+        <div class="container">
+            <div class="section-title">
+                <h2>Available Tasks</h2>
+                <p>Complete tasks and earn money</p>
+            </div>
+            
+            <div class="tasks-grid">
+                <div class="task-card">
+                    <div class="task-badge urgent">URGENT</div>
+                    <div class="task-price">₹300</div>
+                    
+                    <div class="task-user">
+                        <div class="user-avatar">AK</div>
+                        <div class="user-info">
+                            <h4>Ankit Kumar</h4>
+                            <p>Computer Science • 2nd Year</p>
+                        </div>
+                    </div>
+                    
+                    <div class="task-content">
+                        <h3>Need help with Data Structures assignment</h3>
+                        <p>Stuck on implementing Dijkstra's algorithm in Java.</p>
+                        
+                        <div class="task-tags">
+                            <span class="tag">Academic</span>
+                            <span class="tag">Programming</span>
+                        </div>
+                    </div>
+                    
+                    <div class="task-footer">
+                        <div class="task-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Central Library</span>
+                            <span><i class="fas fa-clock"></i> 2 hours max</span>
+                        </div>
+                        <button class="take-task-btn">Take Task</button>
+                    </div>
+                </div>
+                
+                <div class="task-card">
+                    <div class="task-badge new">NEW</div>
+                    <div class="task-price">₹150</div>
+                    
+                    <div class="task-user">
+                        <div class="user-avatar">SP</div>
+                        <div class="user-info">
+                            <h4>Shreya Patel</h4>
+                            <p>Hostel Block B • 3rd Year</p>
+                        </div>
+                    </div>
+                    
+                    <div class="task-content">
+                        <h3>Parcel pickup from campus gate</h3>
+                        <p>Need someone to pick up my medicine parcel.</p>
+                        
+                        <div class="task-tags">
+                            <span class="tag">Logistics</span>
+                            <span class="tag">Delivery</span>
+                        </div>
+                    </div>
+                    
+                    <div class="task-footer">
+                        <div class="task-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Main Gate</span>
+                            <span><i class="fas fa-clock"></i> Today by 6 PM</span>
+                        </div>
+                        <button class="take-task-btn">Take Task</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Post Task Form -->
+    <section class="section" id="post">
+        <div class="container">
+            <div class="section-title">
+                <h2>Post Your Task</h2>
+                <p>Need help with something? Offer a fair price</p>
+            </div>
+            
+            <div class="form-container">
+                <form id="taskForm">
+                    <div class="form-group">
+                        <label for="taskTitle">Task Title *</label>
+                        <input type="text" id="taskTitle" class="form-control" placeholder="e.g., Need Math tutor" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="taskDescription">Description *</label>
+                        <textarea id="taskDescription" class="form-control" rows="4" placeholder="Describe what you need..." required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="taskPrice">Offer Price (₹) *</label>
+                        <div class="price-input">
+                            <input type="number" id="taskPrice" class="form-control" placeholder="Amount" min="50" max="5000" required>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-paper-plane"></i> Post Task
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>UniConnect Hub</h3>
+                    <p>A student-run platform for mutual support.</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 UniConnect Hub. Student Project.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Wallet Modal -->
+    <div class="modal" id="walletModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-wallet"></i> My Wallet</h3>
+                <button class="close-modal" id="closeWallet">&times;</button>
+            </div>
+            
+            <div class="wallet-balance">
+                <p>Current Balance</p>
+                <div class="balance-amount">₹1,250</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <div>
+            <strong id="notificationTitle">Success!</strong>
+            <p id="notificationMessage">Task posted successfully.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

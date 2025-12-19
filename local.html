@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniConnect Hub | Student Support Network</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ====== CUSTOM PROPERTIES ====== */
+        :root {
+            --primary: #4A6FA5;      /* University Blue */
+            --secondary: #166088;     /* Darker Blue */
+            --accent: #FF7E5F;        /* Energetic Orange */
+            --success: #28A745;       /* Green for completed */
+            --warning: #FFC107;       /* Yellow for pending */
+            --danger: #DC3545;        /* Red for urgent */
+            --light: #F8F9FA;
+            --dark: #2C3E50;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.15);
+            --radius: 10px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ====== RESET & BASE ====== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: linear-gradient(135deg, #f0f5ff 0%, #e8f4ff 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ====== HEADER WITH UNIVERSITY THEME ====== */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 1.2rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            animation: slideDown 0.8s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .logo-icon i {
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo-text p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 25px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .nav-links a.active {
+            background: white;
+            color: var(--primary);
+        }
+
+        /* ====== WALLET SYSTEM ====== */
+        .wallet {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 8px 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .wallet:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .wallet-amount {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .wallet i {
+            color: #FFD700;
+        }
+
+        /* ====== HERO SECTION ====== */
+        .hero {
+            padding: 10rem 0 6rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(74, 111, 165, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 126, 95, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            color: #555;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-size: 1.1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 6px 20px rgba(74, 111, 165, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(74, 111, 165, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* ====== CATEGORIES ====== */
+        .section {
+            padding: 6rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .category-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            transition: var(--transition);
+        }
+
+        .category-card:hover .category-icon {
+            transform: rotateY(180deg) scale(1.1);
+        }
+
+        .category-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .category-stats {
+            color: var(--primary);
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        /* ====== TASKS MARKETPLACE ====== */
+        .tasks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .task-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+        }
+
+        .task-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .task-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            z-index: 1;
+        }
+
+        .task-badge.urgent {
+            background: rgba(220, 53, 69, 0.1);
+            color: var(--danger);
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .task-badge.new {
+            background: rgba(255, 193, 7, 0.1);
+            color: var(--warning);
+        }
+
+        .task-price {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: linear-gradient(135deg, var(--accent), #ff9a3c);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 12px rgba(255, 126, 95, 0.3);
+            animation: priceGlow 3s infinite;
+        }
+
+        @keyframes priceGlow {
+            0%, 100% { box-shadow: 0 4px 12px rgba(255, 126, 95, 0.3); }
+            50% { box-shadow: 0 4px 20px rgba(255, 126, 95, 0.6); }
+        }
+
+        .task-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 2.5rem 0 1.5rem;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .user-info h4 {
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .user-info p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .task-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+            line-height: 1.4;
+        }
+
+        .task-content p {
+            color: #555;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .task-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .tag {
+            padding: 6px 15px;
+            background: rgba(74, 111, 165, 0.1);
+            color: var(--primary);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .task-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #eee;
+        }
+
+        .task-meta {
+            display: flex;
+            gap: 20px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .task-meta i {
+            color: var(--primary);
+            margin-right: 5px;
+        }
+
+        .take-task-btn {
+            padding: 10px 25px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .take-task-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(74, 111, 165, 0.3);
+        }
+
+        .take-task-btn.taken {
+            background: #28A745;
+            cursor: default;
+        }
+
+        /* ====== UNIVERSITY EVENTS ====== */
+        .events-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 6rem 0;
+        }
+
+        .events-slider {
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+            padding: 2rem 0;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .events-slider::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .events-slider::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .events-slider::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        .event-card {
+            flex: 0 0 300px;
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .event-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .event-date {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .event-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .event-details {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .event-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* ====== POST TASK FORM ====== */
+        .form-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            animation: slideUp 0.8s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e1e5eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(74, 111, 165, 0.1);
+        }
+
+        .price-input {
+            position: relative;
+        }
+
+        .price-input::before {
+            content: '₹';
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+            font-weight: 500;
+        }
+
+        .price-input input {
+            padding-left: 30px;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        /* ====== WALLET MODAL ====== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1001;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            width: 90%;
+            max-width: 500px;
+            animation: modalSlideUp 0.3s ease;
+        }
+
+        @keyframes modalSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .modal-header h3 {
+            font-size: 1.5rem;
+            color: var(--dark);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .wallet-balance {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .balance-amount {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 1rem 0;
+        }
+
+        .transactions {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .transaction-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .transaction-item:last-child {
+            border-bottom: none;
+        }
+
+        .transaction-amount.positive {
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .transaction-amount.negative {
+            color: var(--danger);
+            font-weight: bold;
+        }
+
+        /* ====== FOOTER ====== */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+            margin-top: 6rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: white;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* ====== NOTIFICATION ====== */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 1.2rem 1.8rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transform: translateX(150%);
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 1000;
+            max-width: 350px;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            border-left: 5px solid var(--success);
+        }
+
+        .notification.error {
+            border-left: 5px solid var(--danger);
+        }
+
+        /* ====== RESPONSIVE ====== */
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .mobile-toggle {
+                display: block;
+                font-size: 1.5rem;
+                cursor: pointer;
+                color: white;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 8rem 0 4rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .section {
+                padding: 4rem 0;
+            }
+            
+            .form-container {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>UniConnect Hub</h1>
+                        <p>Student Support Network</p>
+                    </div>
+                </div>
+                
+                <div class="mobile-toggle" id="mobileToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+                
+                <ul class="nav-links">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                    <li><a href="#tasks">Tasks</a></li>
+                    <li><a href="#events">Events</a></li>
+                    <li><a href="#post">Post Task</a></li>
+                </ul>
+                
+                <div class="wallet" id="walletBtn">
+                    <i class="fas fa-wallet"></i>
+                    <span class="wallet-amount">₹1,250</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <h1>Earn While You Learn. Help While You Earn.</h1>
+            <p>A university micro-economy where students help each other with academic tasks, daily needs, and campus services. Get paid for helping peers or find affordable help for your needs.</p>
+            
+            <div class="cta-buttons">
+                <a href="#tasks" class="btn btn-primary">
+                    <i class="fas fa-tasks"></i> Browse Tasks & Earn
+                </a>
+                <a href="#post" class="btn btn-secondary">
+                    <i class="fas fa-plus-circle"></i> Post a Task
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="section" id="categories">
+        <div class="container">
+            <div class="section-title">
+                <h2>University Categories</h2>
+                <p>Choose from specific university-related help categories</p>
+            </div>
+            
+            <div class="categories">
+                <div class="category-card" data-category="academic">
+                    <div class="category-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>Academic Help</h3>
+                    <p>Homework, tutoring, project help, assignment proofreading</p>
+                    <div class="category-stats">45 active tasks</div>
+                </div>
+                
+                <div class="category-card" data-category="logistics">
+                    <div class="category-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h3>Campus Logistics</h3>
+                    <p>Parcel pickup, library book return, document submission</p>
+                    <div class="category-stats">28 active tasks</div>
+                </div>
+                
+                <div class="category-card" data-category="resources">
+                    <div class="category-icon">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <h3>Resource Sharing</h3>
+                    <p>Textbook sales, notes sharing, equipment rental</p>
+                    <div class="category-stats">32 active tasks</div>
+                </div>
+                
+                <div class="category-card" data-category="services">
+                    <div class="category-icon">
+                        <i class="fas fa-concierge-bell"></i>
+                    </div>
+                    <h3>Student Services</h3>
+                    <p>Bike repair, room cleaning, meal delivery, laundry</p>
+                    <div class="category-stats">19 active tasks</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tasks Marketplace -->
+    <section class="section" id="tasks" style="background: #f8f9fa;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Available Tasks</h2>
+                <p>Complete tasks and earn money from fellow students</p>
+            </div>
+            
+            <div class="tasks-grid">
+                <!-- Task 1: Academic -->
+                <div class="task-card">
+                    <div class="task-badge urgent">URGENT</div>
+                    <div class="task-price">₹300</div>
+                    
+                    <div class="task-user">
+                        <div class="user-avatar">AK</div>
+                        <div class="user-info">
+                            <h4>Ankit Kumar</h4>
+                            <p>Computer Science • 2nd Year</p>
+                        </div>
+                    </div>
+                    
+                    <div class="task-content">
+                        <h3>Need help with Data Structures assignment</h3>
+                        <p>Stuck on implementing Dijkstra's algorithm in Java. Need someone to explain and help debug my code. Meeting at library preferred.</p>
+                        
+                        <div class="task-tags">
+                            <span class="tag">Academic</span>
+                            <span class="tag">Programming</span>
+                            <span class="tag">Java</span>
+                            <span class="tag">Due Tomorrow</span>
+                        </div>
+                    </div>
+                    
+                    <div class="task-footer">
+                        <div class="task-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Central Library</span>
+                            <span><i class="fas fa-clock"></i> 2 hours max</span>
+                        </div>
+                        <button class="take-task-btn">Take Task</button>
+                    </div>
+                </div>
+                
+                <!-- Task 2: Logistics -->
+                <div class="task-card">
+                    <div class="task-badge new">NEW</div>
+                    <div class="task-price">₹150</div>
+                    
+                    <div class="task-user">
+                        <div class="user-avatar">SP</div>
+                        <div class="user-info">
+                            <h4>Shreya Patel</h4>
+                            <p>Hostel Block B • 3rd Year</p>
+                        </div>
+                    </div>
+                    
+                    <div class="task-content">
+                        <h3>Parcel pickup from campus gate</h3>
+                        <p>I have online classes all day. Need someone to pick up my medicine parcel from main gate and deliver to Hostel Block B. Parcel is small.</p>
+                        
+                        <div class="task-tags">
+                            <span class="tag">Logistics</span>
+                            <span class="tag">Delivery</span>
+                            <span class="tag">Urgent</span>
+                        </div>
+                    </div>
+                    
+                    <div class="task-footer">
+                        <div class="task-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Main Gate</span>
+                            <span><i class="fas fa-clock"></i> Today by 6 PM</span>
+                        </div>
+                        <button class="take-task-btn">Take Task</button>
+                    </div>
+                </div>
+                
+                <!-- Task 3: Resources -->
+                <div class="task-card">
+                    <div class="task-price">₹500</div>
+                    
+                    <div class="task-user">
+                        <div class="user-avatar">RS</div>
+                        <div class="user-info">
+                            <h4>Rohan Sharma</h4>
+                            <p>Mechanical Engineering • Final Year</p>
+                        </div>
+                    </div>
+                    
+                    <div class="task-content">
+                        <h3>Selling barely used textbooks</h3>
+                        <p>Graduating this semester. Selling Thermodynamics, Fluid Mechanics, and Heat Transfer textbooks. All in excellent condition with highlighted notes.</p>
+                        
+                        <div class="task-tags">
+                            <span class="tag">Resource</span>
+                            <span class="tag">Textbooks</span>
+                            <span class="tag">Sale</span>
+                        </div>
+                    </div>
+                    
+                    <div class="task-footer">
+                        <div class="task-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Boys Hostel 3</span>
+                            <span><i class="fas fa-clock"></i> Flexible</span>
+                        </div>
+                        <button class="take-task-btn">Interested</button>
+                    </div>
+                </div>
+                
+                <!-- Task 4: Services -->
+                <div class="task-card">
+                    <div class="task-price">₹200</div>
+                    
+                    <div class="task-user">
+                        <div class="user-avatar">MJ</div>
+                        <div class="user-info">
+                            <h4>Maya Joshi</h4>
+                            <p>Girls Hostel • 1st Year</p>
+                        </div>
+                    </div>
+                    
+                    <div class="task-content">
+                        <h3>Bicycle repair needed</h3>
+                        <p>My bicycle has a flat tire and brake issues. Need someone with repair skills to fix it. I have all the necessary tools and replacement parts.</p>
+                        
+                        <div class="task-tags">
+                            <span class="tag">Services</span>
+                            <span class="tag">Repair</span>
+                            <span class="tag">Bicycle</span>
+                        </div>
+                    </div>
+                    
+                    <div class="task-footer">
+                        <div class="task-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Girls Hostel Parking</span>
+                            <span><i class="fas fa-clock"></i> Weekend preferred</span>
+                        </div>
+                        <button class="take-task-btn taken"><i class="fas fa-check"></i> Taken</button>
+                    </div>
+                </div>
+                
+                <!-- Task 5: Academic -->
+                <div class="task-card">
+                    <div class="task-price">₹400</div>
+                    
+                    <div class="task-user">
+                        <div class="user-avatar">TP</div>
+                        <div class="user-info">
+                            <h4>Tanvi Pandey</h4>
+                            <p>Commerce • 2nd Year</p>
+                        </div>
+                    </div>
+                    
+                    <div class="task-content">
+                        <h3>Proofread Economics paper</h3>
+                        <p>Need someone to proofread my 15-page Economics term paper. Should be good with academic writing and referencing style.</p>
+                        
+                        <div class="task-tags">
+                            <span class="tag">Academic</span>
+                            <span class="tag">Proofreading</span>
+                            <span class="tag">Writing</span>
+                        </div>
+                    </div>
+                    
+                    <div class="task-footer">
+                        <div class="task-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Anywhere</span>
+                            <span><i class="fas fa-clock"></i> 3 days</span>
+                        </div>
+                        <button class="take-task-btn">Take Task</button>
+                    </div>
+                </div>
+                
+                <!-- Task 6: Services -->
+                <div class="task-card">
+                    <div class="task-badge new">NEW</div>
+                    <div class="task-price">₹250</div>
+                    
+                    <div class="task-user">
+                        <div class="user-avatar">VS</div>
+                        <div class="user-info">
+                            <h4>Vikram Singh</h4>
+                            <p>Off-campus • Exchange Student</p>
+                        </div>
+                    </div>
+                    
+                    <div class="task-content">
+                        <h3>Need local guide for 2 hours</h3>
+                        <p>New exchange student from Germany. Need someone to show me around campus and nearby essential places (bank, supermarket, etc.)</p>
+                        
+                        <div class="task-tags">
+                            <span class="tag">Services</span>
+                            <span class="tag">Guidance</span>
+                            <span class="tag">Campus Tour</span>
+                        </div>
+                    </div>
+                    
+                    <div class="task-footer">
+                        <div class="task-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> International Hostel</span>
+                            <span><i class="fas fa-clock"></i> Flexible timing</span>
+                        </div>
+                        <button class="take-task-btn">Take Task</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- University Events -->
+    <section class="events-section" id="events">
+        <div class="container">
+            <div class="section-title">
+                <h2>Campus Events & Discussions</h2>
+                <p>Upcoming events and debate sessions you can join</p>
+            </div>
+            
+            <div class="events-slider">
+                <div class="event-card">
+                    <div class="event-date">Mar 15 • 4 PM</div>
+                    <h3>Tech Debate: AI in Education</h3>
+                    <p class="event-details">Open debate session on AI tools in academic settings. Should universities embrace or restrict AI assistance?</p>
+                    <div class="event-meta">
+                        <span><i class="fas fa-users"></i> 12 joined</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Tech Auditorium</span>
+                    </div>
+                </div>
+                
+                <div class="event-card">
+                    <div class="event-date">Mar 18 • 6 PM</div>
+                    <h3>Study Group: Data Science</h3>
+                    <p class="event-details">Collaborative study session for Data Science students. Bring your problems, we solve together.</p>
+                    <div class="event-meta">
+                        <span><i class="fas fa-users"></i> 8 spots left</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Library Room 302</span>
+                    </div>
+                </div>
+                
+                <div class="event-card">
+                    <div class="event-date">Mar 20 • 3 PM</div>
+                    <h3>Book Swap Meetup</h3>
+                    <p class="event-details">Bring textbooks you don't need, exchange with others. Focus on Engineering and Science books.</p>
+                    <div class="event-meta">
+                        <span><i class="fas fa-users"></i> Free entry</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Student Center</span>
+                    </div>
+                </div>
+                
+                <div class="event-card">
+                    <div class="event-date">Mar 22 • 5 PM</div>
+                    <h3>Startup Pitch Practice</h3>
+                    <p class="event-details">Practice your startup pitches and get feedback from senior students and alumni entrepreneurs.</p>
+                    <div class="event-meta">
+                        <span><i class="fas fa-users"></i> 5 slots open</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Innovation Lab</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Post Task Form -->
+    <section class="section" id="post">
+        <div class="container">
+            <div class="section-title">
+                <h2>Post Your Task</h2>
+                <p>Need help with something? Offer a fair price and get it done</p>
+            </div>
+            
+            <div class="form-container">
+                <form id="taskForm">
+                    <div class="form-group">
+                        <label>Task Type:</label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="taskType" value="need" checked>
+                                <span>I need help (I'll pay)</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="taskType" value="offer">
+                                <span>I'm offering help (I'll earn)</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="taskTitle">Task Title *</label>
+                        <input type="text" id="taskTitle" class="form-control" placeholder="e.g., Need Math tutor for Calculus" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="taskDescription">Description *</label>
+                        <textarea id="taskDescription" class="form-control" rows="4" placeholder="Describe what you need or what you're offering..." required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="taskCategory">Category *</label>
+                        <select id="taskCategory" class="form-control" required>
+                            <option value="">Select a category</option>
+                            <option>Academic Help</option>
+                            <option>Campus Logistics</option>
+                            <option>Resource Sharing</option>
+                            <option>Student Services</option>
+                            <option>Event Participation</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="taskPrice">Offer Price (₹) *</label>
+                        <div class="price-input">
+                            <input type="number" id="taskPrice" class="form-control" placeholder="Amount you're willing to pay/charge" min="50" max="5000" required>
+                        </div>
+                        <small style="color: #666; display: block; margin-top: 5px;">Minimum ₹50, Maximum ₹5000 per task</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="taskLocation">Location on Campus</label>
+                        <input type="text" id="taskLocation" class="form-control" placeholder="e.g., Central Library, Hostel Block A, etc.">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="taskDeadline">Deadline</label>
+                        <select id="taskDeadline" class="form-control">
+                            <option>Within 24 hours (Urgent)</option>
+                            <option>Within 2-3 days</option>
+                            <option>Within a week</option>
+                            <option>Flexible/No deadline</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 16px;">
+                        <i class="fas fa-paper-plane"></i> Post Task to Marketplace
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>UniConnect Hub</h3>
+                    <p style="color: #ccc; margin-top: 1rem;">A student-run micro-economy platform for mutual support and earning opportunities within the university.</p>
+                    <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                        <a href="#" style="color: white; font-size: 1.2rem;"><i class="fab fa-facebook"></i></a>
+                        <a href="#" style="color: white; font-size: 1.2rem;"><i class="fab fa-twitter"></i></a>
+                        <a href="#" style="color: white; font-size: 1.2rem;"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#categories">Categories</a></li>
+                        <li><a href="#tasks">Browse Tasks</a></li>
+                        <li><a href="#events">Events</a></li>
+                        <li><a href="#post">Post Task</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Categories</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" data-category="academic">Academic Help</a></li>
+                        <li><a href="#" data-category="logistics">Campus Logistics</a></li>
+                        <li><a href="#" data-category="resources">Resource Sharing</a></li>
+                        <li><a href="#" data-category="services">Student Services</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Safety & Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Safety Guidelines</a></li>
+                        <li><a href="#">Payment Security</a></li>
+                        <li><a href="#">Dispute Resolution</a></li>
+                        <li><a href="#">Contact Support</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 UniConnect Hub. Student Project for University Competition.</p>
+                <p style="margin-top: 10px;">Built with HTML, CSS, and JavaScript. A practical solution for campus life.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Wallet Modal -->
+    <div class="modal" id="walletModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-wallet"></i> My Wallet</h3>
+                <button class="close-modal" id="closeWallet">&times;</button>
+            </div>
+            
+            <div class="wallet-balance">
+                <p>Current Balance</p>
+                <div class="balance-amount">₹1,250</div>
+                <p style="color: #666; font-size: 0.9rem;">Available for tasks and payments</p>
+            </div>
+            
+            <div>
+                <h4 style="margin-bottom: 1rem;">Recent Transactions</h4>
+                <div class="transactions">
+                    <div class="transaction-item">
+                        <div>
+                            <div style="font-weight: 500;">Completed: Math Tutoring</div>
+                            <div style="font-size: 0.85rem; color: #666;">2 days ago</div>
+                        </div>
+                        <div class="transaction-amount positive">+₹400</div>
+                    </div>
+                    
+                    <div class="transaction-item">
+                        <div>
+                            <div style="font-weight: 500;">Paid: Parcel Delivery</div>
+                            <div style="font-size: 0.85rem; color: #666;">3 days ago</div>
+                        </div>
+                        <div class="transaction-amount negative">-₹150</div>
+                    </div>
+                    
+                    <div class="transaction-item">
+                        <div>
+                            <div style="font-weight: 500;">Completed: Proofreading</div>
+                            <div style="font-size: 0.85rem; color: #666;">1 week ago</div>
+                        </div>
+                        <div class="transaction-amount positive">+₹350</div>
+                    </div>
+                    
+                    <div class="transaction-item">
+                        <div>
+                            <div style="font-weight: 500;">Wallet Top-up</div>
+                            <div style="font-size: 0.85rem; color: #666;">2 weeks ago</div>
+                        </div>
+                        <div class="transaction-amount positive">+₹1,000</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification success" id="notification">
+        <i class="fas fa-check-circle" style="color: var(--success); font-size: 1.2rem;"></i>
+        <div>
+            <strong id="notificationTitle">Task Posted Successfully!</strong>
+            <p id="notificationMessage">Your task is now visible to all students.</p>
+        </div>
+    </div>
+
+    <script>
+        // ====== MOBILE MENU ======
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileToggle.addEventListener('click', () => {
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            mobileToggle.innerHTML = navLinks.style.display === 'flex' 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // ====== WALLET SYSTEM ======
+        const walletBtn = document.getElementById('walletBtn');
+        const walletModal = document.getElementById('walletModal');
+        const closeWallet = document.getElementById('closeWallet');
+        
+        let walletBalance = 1250;
+        
+        walletBtn.addEventListener('click', () => {
+            walletModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        });
+        
+        closeWallet.addEventListener('click', () => {
+            walletModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+        
+        walletModal.addEventListener('click', (e) => {
+            if (e.target === walletModal) {
+                walletModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // ====== TASK FORM SUBMISSION ======
+        document.getElementById('taskForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const title = document.getElementById('taskTitle').value;
+            const price = parseInt(document.getElementById('taskPrice').value);
+            const category = document.getElementById('taskCategory').value;
+            
+            if (!title.trim() || isNaN(price) || price < 50 || price > 5000) {
+                showNotification('Error', 'Please enter valid task details (Price: ₹50-5000)', 'error');
+                return;
+            }
+            
+            // Show loading state
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<div class="loading"></div> Posting...';
+            submitBtn.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Reset button
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                
+                // Update wallet if posting a task (paying)
+                const taskType = document.querySelector('input[name="taskType"]:checked').value;
+                if (taskType === 'need') {
+                    if (walletBalance >= price) {
+                        walletBalance -= price;
+                        updateWalletDisplay();
+                        
+                        // Add transaction
+                        addTransaction(`Paid: ${title.substring(0, 20)}...`, -price);
+                        
+                        showNotification('Task Posted!', `₹${price} held from wallet. Task is now live.`, 'success');
+                    } else {
+                        showNotification('Insufficient Balance', `Add ₹${price - walletBalance} to your wallet to post this task`, 'error');
+                        return;
+                    }
+                } else {
+                    showNotification('Service Offered!', 'Your service is now visible to students needing help.', 'success');
+                }
+                
+                // Add new task to marketplace (simulated)
+                addTaskToMarketplace(title, price, category);
+                
+                // Reset form
+                this.reset();
+            }, 1500);
+        });
+
+        // ====== TAKE TASK BUTTONS ======
+        document.querySelectorAll('.take-task-btn:not(.taken)').forEach(button => {
+            button.addEventListener('click', function() {
+                if (this.classList.contains('taken')) return;
+                
+                const taskCard = this.closest('.task-card');
+                const taskTitle = taskCard.querySelector('h3').textContent;
+                const taskPrice = parseInt(taskCard.querySelector('.task-price').textContent.replace('₹', ''));
+                
+                // Show confirmation
+                if (confirm(`Accept this task for ₹${taskPrice}?\n\n"${taskTitle}"\n\nYou'll earn when task is completed.`)) {
+                    this.classList.add('taken');
+                    this.innerHTML = '<i class="fas fa-check"></i> Taken';
+                    this.disabled = true;
+                    
+                    // Update wallet after task completion (simulated)
+                    setTimeout(() => {
+                        walletBalance += taskPrice;
+                        updateWalletDisplay();
+                        addTransaction(`Completed: ${taskTitle.substring(0, 20)}...`, taskPrice);
+                        showNotification('Task Completed!', `₹${taskPrice} added to your wallet.`, 'success');
+                    }, 3000); // Simulate 3 seconds for task completion
+                    
+                    showNotification('Task Accepted', 'Contact the requester for details. Complete within deadline.', 'success');
+                }
+            });
+        });
+
+        // ====== CATEGORY FILTERING ======
+        document.querySelectorAll('.category-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const category = this.dataset.category;
+                
+                // Highlight selected category
+                document.querySelectorAll('.category-card').forEach(c => {
+                    c.style.border = '2px solid transparent';
+                });
+                this.style.border = `2px solid var(--primary)`;
+                
+                // In real app, would filter tasks
+                showNotification('Category Selected', `Showing ${category} tasks`, 'success');
+            });
+        });
+
+        // ====== HELPER FUNCTIONS ======
+        function showNotification(title, message, type) {
+            const notification = document.getElementById('notification');
+            notification.querySelector('#notificationTitle').textContent = title;
+            notification.querySelector('#notificationMessage').textContent = message;
+            
+            notification.className = `notification ${type} show`;
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 5000);
+        }
+
+        function updateWalletDisplay() {
+            document.querySelector('.wallet-amount').textContent = `₹${walletBalance}`;
+            document.querySelector('.balance-amount').textContent = `₹${walletBalance}`;
+        }
+
+        function addTransaction(description, amount) {
+            const transactions = document.querySelector('.transactions');
+            const transactionItem = document.createElement('div');
+            transactionItem.className = 'transaction-item';
+            
+            const today = new Date();
+            const dateStr = today.toLocaleDateString('en-IN', { 
+                month: 'short', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            
+            transactionItem.innerHTML = `
+                <div>
+                    <div style="font-weight: 500;">${description}</div>
+                    <div style="font-size: 0.85rem; color: #666;">${dateStr}</div>
+                </div>
+                <div class="transaction-amount ${amount > 0 ? 'positive' : 'negative'}">
+                    ${amount > 0 ? '+' : ''}₹${Math.abs(amount)}
+                </div>
+            `;
+            
+            transactions.insertBefore(transactionItem, transactions.firstChild);
+        }
+
+        function addTaskToMarketplace(title, price, category) {
+            const tasksGrid = document.querySelector('.tasks-grid');
+            const userAvatars = ['AK', 'SP', 'RS', 'MJ', 'TP', 'VS'];
+            const randomAvatar = userAvatars[Math.floor(Math.random() * userAvatars.length)];
+            
+            const taskCard = document.createElement('div');
+            taskCard.className = 'task-card';
+            taskCard.style.animation = 'slideUp 0.5s ease';
+            
+            taskCard.innerHTML = `
+                <div class="task-badge new">NEW</div>
+                <div class="task-price">₹${price}</div>
+                
+                <div class="task-user">
+                    <div class="user-avatar">${randomAvatar}</div>
+                    <div class="user-info">
+                        <h4>New User</h4>
+                        <p>${category} • Just joined</p>
+                    </div>
+                </div>
+                
+                <div class="task-content">
+                    <h3>${title}</h3>
+                    <p>New task posted. Be the first to help!</p>
+                    
+                    <div class="task-tags">
+                        <span class="tag">${category}</span>
+                        <span class="tag">New</span>
+                    </div>
+                </div>
+                
+                <div class="task-footer">
+                    <div class="task-meta">
+                        <span><i class="fas fa-clock"></i> Just now</span>
+                    </div>
+                    <button class="take-task-btn">Take Task</button>
+                </div>
+            `;
+            
+            // Insert at the beginning
+            tasksGrid.insertBefore(taskCard, tasksGrid.firstChild);
+            
+            // Add event listener to new button
+            taskCard.querySelector('.take-task-btn').addEventListener('click', function() {
+                if (this.classList.contains('taken')) return;
+                
+                if (confirm(`Accept this task for ₹${price}?`)) {
+                    this.classList.add('taken');
+                    this.innerHTML = '<i class="fas fa-check"></i> Taken';
+                    this.disabled = true;
+                }
+            });
+        }
+
+        // ====== SMOOTH SCROLLING ======
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    // Close mobile menu if open
+                    if (window.innerWidth <= 992) {
+                        navLinks.style.display = 'none';
+                        mobileToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                    }
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ====== CATEGORY LINKS IN FOOTER ======
+        document.querySelectorAll('.footer-links a[data-category]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const category = this.dataset.category;
+                
+                // Scroll to tasks
+                document.querySelector('#tasks').scrollIntoView({ behavior: 'smooth' });
+                
+                // Highlight corresponding category card
+                document.querySelectorAll('.category-card').forEach(card => {
+                    card.style.border = '2px solid transparent';
+                    if (card.dataset.category === category) {
+                        card.style.border = `2px solid var(--primary)`;
+                    }
+                });
+                
+                showNotification('Category Filtered', `Showing ${category} tasks`, 'success');
+            });
+        });
+
+        // ====== EVENTS SLIDER ANIMATION ======
+        const eventsSlider = document.querySelector('.events-slider');
+        let isScrolling = false;
+        
+        eventsSlider.addEventListener('scroll', () => {
+            if (!isScrolling) {
+                window.requestAnimationFrame(() => {
+                    const cards = eventsSlider.querySelectorAll('.event-card');
+                    cards.forEach(card => {
+                        const rect = card.getBoundingClientRect();
+                        const isVisible = rect.left >= 0 && rect.right <= window.innerWidth;
+                        
+                        if (isVisible) {
+                            card.style.transform = 'scale(1.05)';
+                        } else {
+                            card.style.transform = 'scale(1)';
+                        }
+                    });
+                    isScrolling = false;
+                });
+                isScrolling = true;
+            }
+        });
+
+        // Auto-scroll events slider
+        setInterval(() => {
+            if (eventsSlider.scrollLeft + eventsSlider.clientWidth >= eventsSlider.scrollWidth) {
+                eventsSlider.scrollTo({ left: 0, behavior: 'smooth' });
+            } else {
+                eventsSlider.scrollBy({ left: 320, behavior: 'smooth' });
+            }
+        }, 5000);
+    </script>
+</body>
+</html>. explain me entire code
